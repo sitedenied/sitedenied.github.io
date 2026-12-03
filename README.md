@@ -1,42 +1,41 @@
-# 🚫 403 Access Blocked Page
+# Site Denied
 
-Halaman error statis bertema **Access Blocked (403)** dengan desain modern, responsif, dan profesional. Cocok digunakan untuk menampilkan pembatasan akses pada jaringan atau sistem yang memblokir konten tidak pantas.
+Halaman error 403 (Access Blocked) statis untuk jaringan yang memblokir situs tertentu. Tampilannya minimalis, responsif, dan tidak butuh dependensi apa pun.
 
----
+## Fitur
 
-## 📁 Struktur Berkas
+- Tampilan sederhana dengan satu pesan utama
+- Reference ID unik berbasis waktu (zona Asia/Jakarta)
+- Menampilkan IP publik pengunjung lewat [ipify](https://www.ipify.org)
+- Redirect otomatis ke halaman aman setelah 10 detik
+- Satu file HTML, tanpa library atau proses build
+
+## Struktur
 
 ```
 .
-├── index.html   # Halaman utama (semua kode dalam satu file)
-└── README.md    # Dokumentasi ini
+├── index.html
+└── README.md
 ```
 
----
+## Penggunaan
 
-## 🛠️ Teknologi
+Buka `index.html` langsung di browser, atau deploy ke hosting statis seperti GitHub Pages. Untuk dipakai sebagai halaman blokir, arahkan server atau DNS sinkhole ke halaman ini.
 
-- HTML5
-- CSS3 (Flexbox, Animasi, Custom Properties)
-- JavaScript Vanilla (ES6+)
+## Kustomisasi
 
----
+Semua pengaturan ada di `index.html`:
 
-## 📱 Tampilan Responsif
+| Yang diubah | Lokasi |
+|-------------|--------|
+| Tujuan redirect | atribut `href` pada `#safe-link` |
+| Durasi hitung mundur | variabel `REDIRECT_SECONDS` |
+| Teks pesan | elemen `h1` dan `p` di dalam `.card` |
 
-| Breakpoint | Lebar Maksimal | Keterangan                       |
-|------------|----------------|----------------------------------|
-| Default    | 100%           | Ponsel                           |
-| ≥576px     | 540px          | Ponsel lebar / tablet potret     |
-| ≥768px     | 720px          | Tablet                           |
-| ≥1200px    | 1140px         | Desktop                          |
+## Catatan
 
----
+- IP address diambil dari `api.ipify.org`, sehingga membutuhkan koneksi ke layanan tersebut. Jika gagal, tampil "unavailable".
 
-## 🙌 Kontribusi
+## Kontribusi
 
-Kontribusi selalu diterima! Jika Anda memiliki saran perbaikan atau menemukan bug, silakan buat *issue* atau *pull request*.
-
----
-
-**Dibuat dengan ❤️ untuk keamanan jaringan yang lebih baik.**
+Saran dan perbaikan dipersilakan lewat issue atau pull request.
